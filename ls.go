@@ -1,0 +1,17 @@
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	path := "."
+	if len(os.Args) > 1 {
+		path = os.Args[1]
+	}
+	entries, _ := os.ReadDir(path)
+	for _, entry := range entries {
+		fmt.Println(entry.Name())
+	}
+}
